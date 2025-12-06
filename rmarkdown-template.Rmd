@@ -1,0 +1,144 @@
+---
+layout: post
+title: "Your Post Title Here"
+excerpt: "A brief description of your post"
+modified: YYYY-MM-DD, HH:MM:SS
+tags: [tag1, tag2, tag3]
+comments: true
+category: blog
+---
+
+```{r setup, include=FALSE}
+# Set global chunk options
+knitr::opts_chunk$set(
+  echo = TRUE,           # Show code by default
+  warning = FALSE,       # Hide warnings
+  message = FALSE,       # Hide messages
+  fig.width = 8,         # Default figure width
+  fig.height = 6,        # Default figure height
+  fig.align = 'center',  # Center figures
+  cache = FALSE          # Disable caching
+)
+
+# Load required libraries
+# library(tidyverse)
+# library(ggplot2)
+# library(knitr)
+```
+
+## Introduction
+
+Write your introduction here. This is a template for creating blog posts using RMarkdown for your Jekyll-based GitHub Pages site.
+
+## Section 1: Basic Text Formatting
+
+You can use standard markdown formatting:
+
+- **Bold text**
+- *Italic text*
+- `Code inline`
+- [Links](https://www.example.com)
+
+### Subsection
+
+Create subsections as needed.
+
+## Section 2: R Code Chunks
+
+Here's an example of an R code chunk:
+
+```{r example-chunk}
+# Generate some sample data
+x <- 1:10
+y <- x^2
+
+# Display the data
+data.frame(x, y)
+```
+
+## Section 3: Plots
+
+Create visualizations with R:
+
+```{r example-plot, fig.cap="Example Plot"}
+# Create a simple plot
+plot(x, y,
+     type = "b",
+     col = "blue",
+     main = "Example Plot",
+     xlab = "X Values",
+     ylab = "Y Values")
+```
+
+## Section 4: Hidden Code (Results Only)
+
+Sometimes you want to show only the output:
+
+```{r hidden-code, echo=FALSE}
+# This code won't be shown, only the result
+summary(cars)
+```
+
+## Section 5: Tables
+
+Create tables using knitr:
+
+```{r example-table}
+# Create a simple table
+head(mtcars[, 1:5])
+```
+
+Or use kable for nicer formatting:
+
+```{r kable-table}
+# Uncomment if you have knitr loaded
+# knitr::kable(head(mtcars[, 1:5]),
+#              caption = "First 6 rows of mtcars dataset")
+```
+
+## Section 6: Inline R Code
+
+You can include inline R code like this: The mean of x is `r mean(x)` and the sum is `r sum(x)`.
+
+## Mathematical Equations
+
+Use LaTeX syntax for equations:
+
+Inline equation: $E = mc^2$
+
+Display equation:
+$$
+\frac{d}{dx}\left( \int_{0}^{x} f(u)\,du\right)=f(x)
+$$
+
+## Conclusion
+
+Summarize your findings or thoughts here.
+
+## References
+
+- Reference 1
+- Reference 2
+
+---
+
+**Notes for using this template:**
+
+1. Copy this template to `_posts/` directory
+2. Rename it following Jekyll convention: `YYYY-MM-DD-your-post-title.Rmd`
+3. Update the YAML front matter (title, excerpt, date, tags, category)
+4. Write your content
+5. Knit to markdown (md_document with variant: "markdown_github" or "gfm")
+6. The output .md file should be in the same `_posts/` directory
+7. Commit both .Rmd and .md files
+
+**RMarkdown output settings:**
+
+Add this to your R console or include in the YAML header for proper output:
+
+```yaml
+output:
+  md_document:
+    variant: gfm
+    preserve_yaml: true
+```
