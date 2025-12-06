@@ -1,3 +1,13 @@
 _site/*
 .sass-cache/*
 .idea/*
+
+# R and RMarkdown
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj
+*_cache/
+*_files/
+.httr-oauth

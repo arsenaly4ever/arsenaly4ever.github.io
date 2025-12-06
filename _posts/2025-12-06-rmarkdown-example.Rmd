@@ -1,0 +1,129 @@
+---
+layout: post
+title: "Getting Started with RMarkdown"
+excerpt: "An example post demonstrating RMarkdown capabilities for blogging"
+modified: 2025-12-06, 09:00:00
+tags: [rmarkdown, tutorial, data-science, R]
+comments: true
+category: blog
+output:
+  md_document:
+    variant: gfm
+    preserve_yaml: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE,
+  fig.width = 8,
+  fig.height = 5,
+  fig.align = 'center'
+)
+```
+
+## Why RMarkdown?
+
+RMarkdown combines the simplicity of Markdown with the power of R, allowing you to create dynamic documents that include both narrative text and executable code. This is perfect for:
+
+- Data analysis reports
+- Scientific papers
+- Blog posts with data visualizations
+- Reproducible research
+
+## A Simple Example
+
+Let's start with a basic calculation:
+
+```{r simple-calculation}
+# Calculate some basic statistics
+numbers <- c(23, 45, 67, 89, 12, 34, 56, 78)
+mean_value <- mean(numbers)
+sd_value <- sd(numbers)
+
+cat("Mean:", mean_value, "\n")
+cat("Standard Deviation:", sd_value, "\n")
+```
+
+The mean of our numbers is `r round(mean_value, 2)` with a standard deviation of `r round(sd_value, 2)`.
+
+## Creating Visualizations
+
+One of the best features of RMarkdown is the ability to create visualizations directly:
+
+```{r basic-plot}
+# Create sample data
+set.seed(42)
+x <- seq(1, 100, by = 1)
+y <- 2 * x + rnorm(100, 0, 10)
+
+# Create a scatter plot
+plot(x, y,
+     main = "Simple Linear Relationship",
+     xlab = "X Variable",
+     ylab = "Y Variable",
+     col = "#CC0000",
+     pch = 19)
+
+# Add a regression line
+abline(lm(y ~ x), col = "blue", lwd = 2)
+```
+
+## Working with Data
+
+Let's work with a built-in dataset:
+
+```{r iris-summary, echo=TRUE}
+# Load and summarize the iris dataset
+data(iris)
+
+# Show structure
+str(iris)
+
+# Summary statistics
+summary(iris$Sepal.Length)
+```
+
+## Creating Better Tables
+
+Here's a nicely formatted table using the iris dataset:
+
+```{r iris-table}
+# Show first few rows of each species
+library(knitr)
+sample_data <- iris[c(1:2, 51:52, 101:102), ]
+kable(sample_data,
+      caption = "Sample data from iris dataset")
+```
+
+## Species Distribution
+
+```{r species-plot}
+# Count species
+species_counts <- table(iris$Species)
+
+# Create a bar plot
+barplot(species_counts,
+        main = "Distribution of Iris Species",
+        xlab = "Species",
+        ylab = "Count",
+        col = c("#CC0000", "#000000", "#999999"),
+        border = NA)
+```
+
+## Conclusion
+
+RMarkdown makes it easy to combine code, output, and narrative text in a single document. This is especially powerful for creating blog posts that include data analysis and visualization.
+
+## Next Steps
+
+To use this template:
+
+1. Install R and RStudio
+2. Install required packages: `install.packages(c("rmarkdown", "knitr"))`
+3. Create a new .Rmd file in the `_posts/` directory
+4. Knit to markdown format
+5. Commit and push both .Rmd and .md files
+
+Happy blogging with RMarkdown!
